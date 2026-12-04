@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIAMI BREAKER // 1989</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Capas ambientales estilo VHS / Hotline Miami (no bloquean interacción) -->
+  <div class="vhs-grid" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <main id="game-shell" class="game-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-tag">VHS // REC 1989</span>
+        <h1 class="brand-title">MIAMI BREAKER</h1>
+        <span id="track-now" class="track-now">♪ SIN MÚSICA LOCAL</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="neon-btn neon-btn--small" type="button" aria-label="Activar o silenciar sonido">
+          AUDIO: ON
+        </button>
+        <button id="btn-load-folders" class="neon-btn neon-btn--small neon-btn--music" type="button" aria-label="Cargar carpetas musica y modo imposible">
+          CARPETAS AUDIO
+        </button>
+        <button id="btn-shuffle-music" class="neon-btn neon-btn--small neon-btn--music" type="button" aria-label="Reproducción aleatoria de música desde tus archivos">
+          REPRODUCCIÓN ALEATORIA DE MÚSICA
+        </button>
+        <button id="btn-pause" class="neon-btn neon-btn--small" type="button" aria-label="Pausar juego">
+          PAUSA
+        </button>
+        <input id="music-folder-input" type="file" webkitdirectory directory multiple hidden>
+        <input id="music-file-input" type="file" accept="audio/*" multiple hidden>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Marcador del juego">
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <strong id="hud-score" class="hud-value">00000</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">BEST</span>
+        <strong id="hud-high" class="hud-value">00000</strong>
+      </div>
+      <div class="hud-card hud-card--hot">
+        <span class="hud-label">COMBO</span>
+        <strong id="hud-combo" class="hud-value">x1</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">NIVEL</span>
+        <strong id="hud-level" class="hud-value">01</strong>
+      </div>
+      <div class="hud-card hud-card--wide">
+        <span class="hud-label">VIDAS</span>
+        <strong id="hud-lives" class="hud-value">♥♥♥</strong>
+      </div>
+    </section>
+
+    <section class="stage-wrapper" aria-label="Área de juego">
+      <div id="canvas-frame" class="canvas-frame">
+        <canvas
+          id="game-canvas"
+          width="480"
+          height="600"
+          aria-label="Tablero de Miami Breaker"
+        ></canvas>
+
+        <!-- Overlay de estados: Menú, Pausa, Victoria, Game Over -->
+        <div id="game-overlay" class="overlay is-visible" role="dialog" aria-modal="false">
+          <div class="overlay-card">
+            <p id="overlay-kicker" class="overlay-kicker">LLAMADA ENTRANTE // 50 BLESSINGS</p>
+            <h2 id="overlay-title" class="overlay-title">DO YOU LIKE BREAKING BRICKS?</h2>
+            <p id="overlay-subtitle" class="overlay-subtitle">
+              Desliza, usa el ratón o las flechas. Pulsa ESPACIO o TOCA para lanzar la bola.
+            </p>
+            <div id="difficulty-selector" class="difficulty-selector" role="group" aria-label="Seleccionar dificultad">
+              <button class="diff-btn" type="button" data-difficulty="easy">FÁCIL</button>
+              <button class="diff-btn is-active" type="button" data-difficulty="normal">NORMAL</button>
+              <button class="diff-btn" type="button" data-difficulty="hard">DIFÍCIL</button>
+              <button class="diff-btn diff-btn--extreme" type="button" data-difficulty="impossible">IMPOSIBLE</button>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-primary" class="neon-btn neon-btn--primary" type="button">
+                PRESIONA START
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles táctiles para móvil/tablet -->
+    <nav class="touch-controls" aria-label="Controles táctiles">
+      <button id="btn-left" class="touch-btn" type="button" aria-label="Mover paleta a la izquierda">
+        ◀ IZQ
+      </button>
+      <button id="btn-launch" class="touch-btn touch-btn--accent" type="button" aria-label="Lanzar pelota">
+        LANZAR
+      </button>
+      <button id="btn-right" class="touch-btn" type="button" aria-label="Mover paleta a la derecha">
+        DER ▶
+      </button>
+    </nav>
+
+    <footer class="controls-hint">
+      <span>TECLADO: ← / → o A / D</span>
+      <span>ESPACIO: LANZAR / PAUSA</span>
+      <span>M: MUTE • R: REINICIAR</span>
+    </footer>
+  </main>
+
+  <script defer src="js/entities.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
